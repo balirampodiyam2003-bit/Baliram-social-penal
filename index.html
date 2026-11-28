@@ -36,7 +36,7 @@ body {
 
 .logo {
   text-align: center;
-  font-size: 32px;
+  font-size: 30px;
   font-weight: bold;
   margin-bottom: 8px;
 }
@@ -44,7 +44,7 @@ body {
 .subtitle {
   text-align: center;
   color: #64748b;
-  margin-bottom: 28px;
+  margin-bottom: 25px;
 }
 
 h2 {
@@ -55,7 +55,7 @@ h2 {
 input {
   width: 100%;
   padding: 14px;
-  margin-bottom: 15px;
+  margin-bottom: 14px;
   border: 1px solid #cbd5e1;
   border-radius: 10px;
   font-size: 16px;
@@ -70,23 +70,18 @@ button {
   color: white;
   font-size: 16px;
   font-weight: bold;
-  cursor: pointer;
 }
 
-button:hover {
-  background: #1d4ed8;
-}
-
-.register {
+.login {
   text-align: center;
   margin-top: 20px;
   color: #64748b;
 }
 
-.register a {
+.login a {
   color: #2563eb;
-  text-decoration: none;
   font-weight: bold;
+  text-decoration: none;
 }
 
 footer {
@@ -102,46 +97,61 @@ footer {
 
 <div class="container">
 
-  <div class="card">
+<div class="card">
 
-    <div class="logo">
-      Baliram Social Panel
-    </div>
+<div class="logo">
+Baliram Social Panel
+</div>
 
-    <div class="subtitle">
-      Social Media Management Platform
-    </div>
+<div class="subtitle">
+Create your customer account
+</div>
 
-    <h2>Customer Login</h2>
+<h2>Register</h2>
 
-    <form>
-      <input
-        type="email"
-        placeholder="Email Address"
-        required
-      >
+<form>
 
-      <input
-        type="password"
-        placeholder="Password"
-        required
-      >
+<input
+type="text"
+placeholder="Full Name"
+required>
 
-      <button type="submit">
-        Login
-      </button>
-    </form>
+<input
+type="email"
+placeholder="Email Address"
+required>
 
-    <div class="register">
-      New Customer?
-      <a href="#">Create Account</a>
-    </div>
+<input
+type="tel"
+placeholder="Mobile Number"
+required>
 
-  </div>
+<input
+type="password"
+placeholder="Create Password"
+required>
 
-  <footer>
-    © 2026 Baliram Social Panel
-  </footer>
+<input
+type="password"
+placeholder="Confirm Password"
+required>
+
+<button type="submit">
+Create Account
+</button>
+
+</form>
+
+<div class="login">
+Already have an account?
+<a href="index.html">Login</a>
+</div>
+
+</div>
+
+<footer>
+© 2026 Baliram Social Panel
+</footer>
 
 </div>
 
