@@ -3,128 +3,113 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Baliram Social Panel | Services</title>
+<title>Services | Baliram Social Panel</title>
 
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f4f6fb;
-  color:#222;
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f5fb;
+ color:#222;
 }
 header{
-  background:#111827;
-  color:white;
-  padding:20px;
-  text-align:center;
+ background:linear-gradient(120deg,#172554,#2563eb);
+ color:white;
+ padding:25px 15px;
+ text-align:center;
 }
-header h1{margin:0}
+header h1{margin:0 0 8px}
 nav{
-  background:#1f2937;
-  padding:12px;
-  text-align:center;
+ background:white;
+ padding:14px;
+ text-align:center;
+ box-shadow:0 2px 8px #ddd;
 }
 nav a{
-  color:white;
-  text-decoration:none;
-  margin:10px;
+ text-decoration:none;
+ color:#1d4ed8;
+ margin:0 10px;
+ font-weight:bold;
 }
 .container{
-  max-width:1100px;
-  margin:auto;
-  padding:20px;
+ max-width:1100px;
+ margin:auto;
+ padding:20px;
 }
 .search{
-  width:100%;
-  padding:14px;
-  border:1px solid #ddd;
-  border-radius:10px;
-  margin-bottom:15px;
+ width:100%;
+ padding:14px;
+ border:1px solid #ddd;
+ border-radius:10px;
+ font-size:16px;
+ margin-bottom:15px;
 }
-.categories{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-bottom:20px;
+.filters{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-bottom:20px;
 }
-.categories button{
-  border:none;
-  padding:10px 15px;
-  border-radius:8px;
-  background:#e5e7eb;
-  cursor:pointer;
+.filters button{
+ border:0;
+ background:#dbeafe;
+ color:#1d4ed8;
+ padding:10px 14px;
+ border-radius:20px;
+ cursor:pointer;
 }
-.categories button.active{
-  background:#2563eb;
-  color:white;
+.filters button.active{
+ background:#2563eb;
+ color:white;
 }
 .grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:18px;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:16px;
 }
 .card{
-  background:white;
-  border-radius:14px;
-  padding:20px;
-  box-shadow:0 3px 12px #00000010;
+ background:white;
+ border-radius:14px;
+ padding:18px;
+ box-shadow:0 3px 12px #00000012;
 }
-.card h3{margin-top:0}
-.card button{
-  width:100%;
-  border:none;
-  background:#2563eb;
-  color:white;
-  padding:12px;
-  border-radius:8px;
-  cursor:pointer;
+.card h3{margin-top:0;color:#1d4ed8}
+.price{
+ font-size:21px;
+ font-weight:bold;
+ color:#16a34a;
 }
-.card button:hover{background:#1d4ed8}
-.badge{
-  display:inline-block;
-  padding:5px 9px;
-  background:#dbeafe;
-  color:#1d4ed8;
-  border-radius:20px;
-  font-size:12px;
-  margin-bottom:10px;
+.card button,.submit{
+ width:100%;
+ padding:12px;
+ border:0;
+ border-radius:8px;
+ background:#2563eb;
+ color:white;
+ font-size:15px;
+ cursor:pointer;
+ margin-top:10px;
 }
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:#0008;
-  padding:20px;
-  overflow:auto;
+.card button:hover,.submit:hover{background:#1d4ed8}
+.formbox{
+ background:white;
+ padding:20px;
+ border-radius:14px;
+ margin-top:30px;
 }
-.modal-content{
-  max-width:500px;
-  margin:40px auto;
-  background:white;
-  padding:25px;
-  border-radius:15px;
-}
-.modal-content input,
-.modal-content textarea,
-.modal-content select{
-  width:100%;
-  padding:12px;
-  margin:8px 0;
-  border:1px solid #ddd;
-  border-radius:8px;
-}
-.close{
-  float:right;
-  cursor:pointer;
-  font-size:22px;
+input,textarea,select{
+ width:100%;
+ padding:12px;
+ margin:8px 0;
+ border:1px solid #ddd;
+ border-radius:8px;
+ font-size:15px;
 }
 footer{
-  text-align:center;
-  padding:25px;
-  background:#111827;
-  color:white;
-  margin-top:30px;
+ text-align:center;
+ padding:20px;
+ color:#666;
 }
 </style>
 </head>
@@ -133,7 +118,7 @@ footer{
 
 <header>
 <h1>Baliram Social Panel</h1>
-<p>Social Media Promotion & Creator Services</p>
+<p>आपके सोशल मीडिया और बिजनेस की डिजिटल पहचान</p>
 </header>
 
 <nav>
@@ -145,266 +130,216 @@ footer{
 
 <div class="container">
 
-<h2>🌐 Social Media Services</h2>
-<p>अपनी पसंद का प्लेटफ़ॉर्म चुनें और प्रमोशन सेवा देखें।</p>
+<h2>हमारी Services</h2>
+<p>अपनी जरूरत के अनुसार सेवा चुनें।</p>
 
-<input id="search" class="search"
-placeholder="🔍 Services खोजें..."
+<input class="search" id="search"
+placeholder="🔍 Service या Platform खोजें..."
 oninput="render()">
 
-<div class="categories" id="categories"></div>
+<div class="filters" id="filters"></div>
 
-<div class="grid" id="services"></div>
+<div class="grid" id="serviceList"></div>
 
-</div>
-
-<div class="modal" id="modal">
-<div class="modal-content">
-<span class="close" onclick="closeModal()">✖</span>
-
-<h2 id="modalTitle">Promotion Request</h2>
-<p id="modalDescription"></p>
+<div class="formbox" id="request">
+<h2>📩 Service Request भेजें</h2>
 
 <form id="requestForm">
-<input id="platform" type="hidden">
-<input id="service" type="hidden">
 
-<input id="customerName"
-placeholder="आपका नाम" required>
+<input id="name" placeholder="आपका नाम" required>
 
-<input id="customerEmail"
-type="email" placeholder="Email" required>
+<input id="email" type="email"
+placeholder="आपका Email" required>
 
-<input id="link"
-placeholder="Profile / Channel Link" required>
+<select id="service" required>
+<option value="">Service चुनें</option>
+</select>
 
-<textarea id="message"
-placeholder="प्रमोशन के बारे में जानकारी"
-rows="4"></textarea>
+<input id="link" type="url"
+placeholder="Social Media Page / Video Link">
 
-<button type="submit"
-style="width:100%;padding:12px;background:#2563eb;color:white;border:none;border-radius:8px">
+<textarea id="message" rows="4"
+placeholder="अपनी जरूरत बताएं"></textarea>
+
+<button class="submit" type="submit">
 Request भेजें
 </button>
-</form>
 
+</form>
 </div>
+
 </div>
 
 <footer>
-<p>© 2026 Baliram Social Panel</p>
-<p>Creator Promotion & Digital Services</p>
+© 2026 Baliram Social Panel | All Rights Reserved
 </footer>
 
 <script>
 
-const platforms=[
-"All",
-"Instagram",
-"Facebook",
-"YouTube",
-"TikTok",
-"Telegram",
-"WhatsApp",
-"X",
-"Snapchat",
-"LinkedIn",
-"Pinterest",
-"Twitch",
-"Spotify"
-];
-
-const items=[
+const services=[
 {
-platform:"Instagram",
-name:"Instagram Content Promotion",
-description:"Instagram कंटेंट को वास्तविक दर्शकों तक पहुँचाने के लिए प्रमोशन सहायता।"
+name:"Instagram Reel Editing",
+category:"Instagram",
+price:99,
+description:"Instagram Reels के लिए वीडियो एडिटिंग।"
 },
 {
-platform:"Instagram",
-name:"Instagram Reels Promotion",
-description:"Reels के प्रचार और कंटेंट रणनीति में सहायता।"
+name:"Instagram Poster Design",
+category:"Instagram",
+price:149,
+description:"Instagram पोस्ट और क्रिएटिव डिजाइन।"
 },
 {
-platform:"Instagram",
-name:"Instagram Profile Promotion",
-description:"प्रोफ़ाइल की पहुँच बढ़ाने के लिए वैध प्रचार।"
+name:"Facebook Page Management",
+category:"Facebook",
+price:299,
+description:"Facebook पेज के लिए कंटेंट मैनेजमेंट।"
 },
 {
-platform:"Facebook",
-name:"Facebook Page Promotion",
-description:"Facebook Page के प्रचार और ऑडियंस तक पहुँचने में सहायता।"
+name:"TikTok Video Editing",
+category:"TikTok",
+price:149,
+description:"Short video editing और creative support।"
 },
 {
-platform:"Facebook",
-name:"Facebook Video Promotion",
-description:"Facebook वीडियो के प्रचार के लिए सहायता।"
+name:"YouTube Thumbnail Design",
+category:"YouTube",
+price:99,
+description:"YouTube वीडियो के लिए आकर्षक Thumbnail।"
 },
 {
-platform:"YouTube",
-name:"YouTube Video Promotion",
-description:"YouTube वीडियो को वास्तविक दर्शकों तक पहुँचाने के लिए प्रमोशन।"
-},
-{
-platform:"YouTube",
-name:"YouTube Channel Promotion",
-description:"चैनल की पहचान और पहुँच बढ़ाने के लिए प्रचार।"
-},
-{
-platform:"YouTube",
 name:"YouTube SEO Support",
-description:"वीडियो Title, Keywords और SEO में सहायता।"
+category:"YouTube",
+price:299,
+description:"Title, Description और SEO सहायता।"
 },
 {
-platform:"TikTok",
-name:"TikTok Content Promotion",
-description:"TikTok कंटेंट प्रचार और मार्केटिंग सहायता।"
+name:"Telegram Poster Design",
+category:"Telegram",
+price:99,
+description:"Telegram चैनल के लिए पोस्टर डिजाइन।"
 },
 {
-platform:"Telegram",
-name:"Telegram Channel Promotion",
-description:"Telegram चैनल को वास्तविक ऑडियंस तक पहुँचाने के लिए प्रचार।"
+name:"WhatsApp Business Poster",
+category:"WhatsApp",
+price:99,
+description:"WhatsApp Business के लिए प्रचार पोस्टर।"
 },
 {
-platform:"WhatsApp",
-name:"WhatsApp Business Promotion",
-description:"WhatsApp Business के प्रचार और मार्केटिंग सहायता।"
+name:"X Content Design",
+category:"X",
+price:149,
+description:"X प्लेटफॉर्म के लिए पोस्ट डिजाइन।"
 },
 {
-platform:"X",
-name:"X Content Promotion",
-description:"X पर कंटेंट प्रचार और डिजिटल मार्केटिंग सहायता।"
+name:"Snapchat Content Support",
+category:"Snapchat",
+price:149,
+description:"Snapchat कंटेंट के लिए क्रिएटिव सहायता।"
 },
 {
-platform:"Snapchat",
-name:"Snapchat Promotion",
-description:"Snapchat कंटेंट प्रचार सहायता।"
+name:"LinkedIn Profile Support",
+category:"LinkedIn",
+price:299,
+description:"LinkedIn प्रोफाइल और कंटेंट सहायता।"
 },
 {
-platform:"LinkedIn",
-name:"LinkedIn Page Promotion",
-description:"LinkedIn Page और प्रोफेशनल कंटेंट प्रमोशन।"
+name:"Pinterest Pin Design",
+category:"Pinterest",
+price:149,
+description:"Pinterest के लिए आकर्षक Pin Design।"
 },
 {
-platform:"Pinterest",
-name:"Pinterest Content Promotion",
-description:"Pinterest कंटेंट की पहुँच बढ़ाने के लिए सहायता।"
+name:"Twitch Banner Design",
+category:"Twitch",
+price:199,
+description:"Twitch चैनल के लिए बैनर डिजाइन।"
 },
 {
-platform:"Twitch",
-name:"Twitch Channel Promotion",
-description:"Twitch चैनल के प्रचार और पहचान बढ़ाने में सहायता।"
+name:"Spotify Cover Design",
+category:"Spotify",
+price:199,
+description:"Spotify म्यूजिक कवर डिजाइन।"
 },
 {
-platform:"Spotify",
-name:"Spotify Music Promotion",
-description:"संगीत प्रचार और वास्तविक श्रोताओं तक पहुँचने की सहायता।"
+name:"Social Media Content Plan",
+category:"Other",
+price:199,
+description:"सोशल मीडिया के लिए कंटेंट प्लान।"
 }
 ];
 
-let current="All";
+let selected="All";
 
-function createCategories(){
-  const box=document.getElementById("categories");
-  box.innerHTML="";
+function createFilters(){
+const categories=["All",...new Set(services.map(s=>s.category))];
+document.getElementById("filters").innerHTML=
+categories.map(c=>
+`<button class="${c===selected?'active':''}"
+onclick="selectCategory('${c}')">${c}</button>`
+).join("");
+}
 
-  platforms.forEach(p=>{
-    const b=document.createElement("button");
-    b.textContent=p;
-    b.className=p===current?"active":"";
-    b.onclick=()=>{
-      current=p;
-      createCategories();
-      render();
-    };
-    box.appendChild(b);
-  });
+function selectCategory(c){
+selected=c;
+createFilters();
+render();
 }
 
 function render(){
-  const query=document.getElementById("search")
-    .value.toLowerCase();
+const query=document.getElementById("search").value.toLowerCase();
 
-  const box=document.getElementById("services");
-  box.innerHTML="";
+const list=services.filter(s=>
+(selected==="All"||s.category===selected)&&
+(s.name.toLowerCase().includes(query)||
+s.category.toLowerCase().includes(query))
+);
 
-  const filtered=items.filter(x=>{
-    const matchesCategory=
-      current==="All"||x.platform===current;
-
-    const matchesSearch=
-      x.name.toLowerCase().includes(query)||
-      x.platform.toLowerCase().includes(query)||
-      x.description.toLowerCase().includes(query);
-
-    return matchesCategory&&matchesSearch;
-  });
-
-  filtered.forEach(x=>{
-    const card=document.createElement("div");
-    card.className="card";
-
-    card.innerHTML=`
-      <span class="badge">${x.platform}</span>
-      <h3>${x.name}</h3>
-      <p>${x.description}</p>
-      <button>Details / Request</button>
-    `;
-
-    card.querySelector("button").onclick=()=>{
-      openModal(x);
-    };
-
-    box.appendChild(card);
-  });
-
-  if(filtered.length===0){
-    box.innerHTML="<p>कोई सेवा नहीं मिली।</p>";
-  }
+document.getElementById("serviceList").innerHTML=
+list.map(s=>`
+<div class="card">
+<h3>${s.name}</h3>
+<p>${s.description}</p>
+<p class="price">₹${s.price}</p>
+<button onclick="chooseService('${s.name}')">
+Request Now
+</button>
+</div>
+`).join("") || "<p>कोई Service नहीं मिली।</p>";
 }
 
-function openModal(x){
-  document.getElementById("modal").style.display="block";
-  document.getElementById("modalTitle").textContent=x.name;
-  document.getElementById("modalDescription").textContent=x.description;
-  document.getElementById("platform").value=x.platform;
-  document.getElementById("service").value=x.name;
+function chooseService(name){
+document.getElementById("service").value=name;
+document.getElementById("request").scrollIntoView({behavior:"smooth"});
 }
 
-function closeModal(){
-  document.getElementById("modal").style.display="none";
-}
+document.getElementById("service").innerHTML=
+'<option value="">Service चुनें</option>'+
+services.map(s=>`<option>${s.name}</option>`).join("");
 
-document.getElementById("requestForm")
-.addEventListener("submit",function(e){
-  e.preventDefault();
+document.getElementById("requestForm").addEventListener("submit",function(e){
+e.preventDefault();
 
-  const name=document.getElementById("customerName").value;
-  const email=document.getElementById("customerEmail").value;
-  const link=document.getElementById("link").value;
-  const platform=document.getElementById("platform").value;
-  const service=document.getElementById("service").value;
-  const message=document.getElementById("message").value;
+const name=document.getElementById("name").value;
+const email=document.getElementById("email").value;
+const service=document.getElementById("service").value;
+const link=document.getElementById("link").value;
+const message=document.getElementById("message").value;
 
-  const subject="Promotion Request - "+service;
+const subject=encodeURIComponent("New Service Request - "+service);
+const body=encodeURIComponent(
+"Name: "+name+
+"\nEmail: "+email+
+"\nService: "+service+
+"\nLink: "+link+
+"\nMessage: "+message
+);
 
-  const body=
-  "Name: "+name+"\n"+
-  "Email: "+email+"\n"+
-  "Platform: "+platform+"\n"+
-  "Service: "+service+"\n"+
-  "Link: "+link+"\n"+
-  "Message: "+message;
-
-  const mailto=
-  "mailto:baliramvlog33@gmail.com"+
-  "?subject="+encodeURIComponent(subject)+
-  "&body="+encodeURIComponent(body);
-
-  window.location.href=mailto;
+window.location.href=
+"mailto:baliramvlog33@gmail.com?subject="+subject+"&body="+body;
 });
 
-createCategories();
+createFilters();
 render();
 
 </script>
