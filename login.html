@@ -176,6 +176,8 @@ form.addEventListener("submit", async (e) => {
         message.style.color = "green";
         message.textContent = "Login successful!";
 
+        window.location.href = "dashboard.html";
+
     } catch (error) {
 
         message.style.color = "red";
@@ -185,7 +187,7 @@ form.addEventListener("submit", async (e) => {
         } else if (error.code === "auth/invalid-email") {
             message.textContent = "Invalid email address.";
         } else {
-            message.textContent = error.message;
+            message.textContent = "Login failed. Please try again.";
         }
 
     } finally {
