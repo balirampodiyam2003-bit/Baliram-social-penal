@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Baliram Social Panel Dashboard</title>
+<title>Baliram Social Panel</title>
 
 <style>
 * {
@@ -15,18 +15,17 @@
 body {
     font-family: Arial, sans-serif;
     background: #f1f5f9;
-    min-height: 100vh;
 }
 
 header {
-    background: #1e3a8a;
+    background: #172554;
     color: white;
     padding: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     flex-wrap: wrap;
-    gap: 12px;
 }
 
 header h2 {
@@ -37,7 +36,7 @@ button {
     background: #ef4444;
     color: white;
     border: none;
-    padding: 10px 18px;
+    padding: 10px 16px;
     border-radius: 8px;
     cursor: pointer;
 }
@@ -45,49 +44,71 @@ button {
 .container {
     max-width: 1000px;
     margin: auto;
-    padding: 25px 15px;
+    padding: 20px;
 }
 
-.welcome {
-    background: white;
+.profile {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
     padding: 25px;
-    border-radius: 15px;
-    margin-bottom: 20px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border-radius: 18px;
+    margin-bottom: 25px;
 }
 
-.welcome h1 {
-    color: #1e3a8a;
+.profile h1 {
     margin-bottom: 10px;
+    font-size: 25px;
+}
+
+.profile p {
+    line-height: 1.6;
+}
+
+.section-title {
+    margin-bottom: 18px;
+    color: #172554;
 }
 
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
+    gap: 18px;
 }
 
 .card {
     background: white;
-    padding: 25px;
+    padding: 22px;
     border-radius: 15px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
 }
 
 .card h3 {
     color: #2563eb;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .card p {
     color: #555;
-    line-height: 1.6;
+    line-height: 1.7;
+}
+
+.support {
+    background: white;
+    padding: 22px;
+    margin-top: 25px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.support h3 {
+    color: #2563eb;
+    margin-bottom: 10px;
 }
 
 .footer {
     text-align: center;
-    color: #777;
     padding: 25px;
+    color: #777;
 }
 </style>
 </head>
@@ -101,34 +122,43 @@ button {
 
 <div class="container">
 
-<div class="welcome">
+<div class="profile">
 <h1 id="welcomeText">Welcome!</h1>
-<p>Welcome to your dashboard.</p>
+<p id="emailText">User Profile</p>
+<p>Welcome to Baliram Social Panel.</p>
 </div>
+
+<h2 class="section-title">Our Services</h2>
 
 <div class="grid">
 
 <div class="card">
-<h3>Content Design</h3>
-<p>Social media पोस्ट और ग्राफिक डिज़ाइन सेवाओं की जानकारी।</p>
+<h3>🎨 Post Design</h3>
+<p>सोशल मीडिया पोस्ट, बैनर और ग्राफिक डिज़ाइन की जानकारी।</p>
 </div>
 
 <div class="card">
-<h3>Content Planning</h3>
-<p>अपने सोशल मीडिया कंटेंट की योजना और शेड्यूल तैयार करें।</p>
+<h3>📝 Content Creation</h3>
+<p>सोशल मीडिया के लिए आकर्षक कंटेंट तैयार करने की सेवा।</p>
 </div>
 
 <div class="card">
-<h3>Analytics</h3>
-<p>अपने सोशल मीडिया प्रदर्शन और आँकड़ों का विश्लेषण करें।</p>
+<h3>📅 Content Planning</h3>
+<p>पोस्ट की योजना और शेड्यूल तैयार करने में सहायता।</p>
 </div>
 
 <div class="card">
-<h3>Support</h3>
-<p>सहायता और जानकारी के लिए Support से संपर्क करें।</p>
+<h3>📊 Analytics</h3>
+<p>सोशल मीडिया प्रदर्शन और आँकड़ों को समझने में सहायता।</p>
 </div>
 
 </div>
+
+<div class="support">
+<h3>📞 Customer Support</h3>
+<p>किसी सहायता के लिए हमारे Support से संपर्क करें।</p>
+</div>
+
 </div>
 
 <div class="footer">
@@ -158,22 +188,25 @@ const auth = getAuth(app);
 onAuthStateChanged(auth, (user) => {
 
     if (user) {
+
         document.getElementById("welcomeText").textContent =
-        "Welcome, " + (user.displayName || user.email);
+        "Welcome, " + (user.displayName || "User");
+
+        document.getElementById("emailText").textContent =
+        user.email || "";
+
     } else {
+
         window.location.href = "login.html";
+
     }
 
 });
 
 document.getElementById("logoutBtn").addEventListener("click", async () => {
 
-    try {
-        await signOut(auth);
-        window.location.href = "login.html";
-    } catch (error) {
-        alert("Logout failed.");
-    }
+    await signOut(auth);
+    window.location.href = "login.html";
 
 });
 
