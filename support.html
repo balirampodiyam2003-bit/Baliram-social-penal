@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Baliram Social Panel - Support</title>
+<title>Support - Baliram Social Panel</title>
 
 <style>
 *{
@@ -20,8 +20,8 @@ color:white;
 
 header{
 background:#111827;
-padding:20px;
 text-align:center;
+padding:22px;
 border-bottom:1px solid #334155;
 }
 
@@ -29,51 +29,79 @@ header h1{
 color:#38bdf8;
 }
 
+header p{
+color:#cbd5e1;
+margin-top:8px;
+}
+
 .container{
-max-width:800px;
+max-width:600px;
 margin:auto;
 padding:20px;
 }
 
 .card{
 background:#1e293b;
-border:1px solid #334155;
-padding:22px;
+padding:25px;
 border-radius:15px;
-margin-bottom:18px;
+border:1px solid #334155;
 }
 
 .card h2{
 color:#38bdf8;
-margin-bottom:12px;
+margin-bottom:10px;
 }
 
 .card p{
 color:#cbd5e1;
-line-height:1.7;
+margin-bottom:20px;
+line-height:1.6;
 }
 
-.email{
+label{
 display:block;
+margin-bottom:8px;
 margin-top:15px;
+}
+
+input,textarea{
+width:100%;
+padding:13px;
+border-radius:8px;
+border:none;
+outline:none;
+font-size:16px;
+background:#f8fafc;
+color:#111827;
+}
+
+textarea{
+min-height:130px;
+resize:vertical;
+}
+
+button{
+width:100%;
+margin-top:20px;
 padding:14px;
-text-align:center;
+border:none;
+border-radius:8px;
 background:#0ea5e9;
 color:white;
-text-decoration:none;
-border-radius:8px;
+font-size:16px;
+cursor:pointer;
 }
 
-.email:hover{
+button:hover{
 background:#0284c7;
 }
 
 .back{
 display:block;
 text-align:center;
-margin:20px;
-text-decoration:none;
+margin:25px;
 color:#38bdf8;
+text-decoration:none;
 }
 
 footer{
@@ -94,46 +122,38 @@ color:#94a3b8;
 <div class="container">
 
 <div class="card">
-<h2>📞 Customer Support</h2>
-<p>
-अगर आपको वेबसाइट से संबंधित किसी प्रकार की
-समस्या हो या सहायता चाहिए, तो Support से संपर्क करें।
-</p>
-</div>
 
-<div class="card">
-<h2>📩 Email Support</h2>
+<h2>📩 Support Request</h2>
+
 <p>
-आप अपनी समस्या, सुझाव या जानकारी ईमेल के माध्यम
-से भेज सकते हैं।
+अगर आपको किसी प्रकार की समस्या है, तो नीचे
+दिए गए फॉर्म में अपनी जानकारी भरें।
 </p>
 
-<a class="email"
-href="mailto:baliramvlog33@gmail.com?subject=Baliram%20Social%20Panel%20Support">
-Contact via Email
-</a>
-</div>
+<form id="supportForm">
 
-<div class="card">
-<h2>❓ Frequently Asked Questions</h2>
+<label>आपका नाम</label>
+<input type="text" id="name" required
+placeholder="अपना नाम लिखें">
 
-<p><b>Q. अकाउंट कैसे बनाएं?</b></p>
-<p>Registration पेज पर जाकर अपना अकाउंट बनाएं।</p>
+<label>आपका ईमेल</label>
+<input type="email" id="email" required
+placeholder="अपना ईमेल लिखें">
 
-<br>
+<label>समस्या का विषय</label>
+<input type="text" id="subject" required
+placeholder="समस्या का विषय">
 
-<p><b>Q. Login कैसे करें?</b></p>
-<p>अपना Email और Password डालकर Login करें।</p>
+<label>आपका संदेश</label>
+<textarea id="message" required
+placeholder="अपनी समस्या विस्तार से लिखें"></textarea>
 
-<br>
+<button type="submit">
+Submit Support Request
+</button>
 
-<p><b>Q. Services कहाँ मिलेंगी?</b></p>
-<p>Dashboard में View Services पर क्लिक करें।</p>
+</form>
 
-<br>
-
-<p><b>Q. सहायता कैसे प्राप्त करें?</b></p>
-<p>Support पेज से ईमेल भेज सकते हैं।</p>
 </div>
 
 <a class="back" href="dashboard.html">
@@ -145,6 +165,32 @@ Contact via Email
 <footer>
 © 2026 Baliram Social Panel
 </footer>
+
+<script>
+document.getElementById("supportForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const name = document.getElementById("name").value;
+const email = document.getElementById("email").value;
+const subject = document.getElementById("subject").value;
+const message = document.getElementById("message").value;
+
+const body =
+"Name: " + name + "\n" +
+"Email: " + email + "\n\n" +
+"Message:\n" + message;
+
+const mailto =
+"mailto:baliramvlog33@gmail.com" +
+"?subject=" + encodeURIComponent(subject) +
+"&body=" + encodeURIComponent(body);
+
+window.location.href = mailto;
+
+});
+</script>
 
 </body>
 </html>
