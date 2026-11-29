@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+header{
+background:#111827;
+padding:20px;
+text-align:center;
+border-bottom:1px solid #334155;
+}
+
+header h1{
+color:#38bdf8;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.welcome{
+background:#1e293b;
+padding:25px;
+border-radius:15px;
+margin-bottom:20px;
+border:1px solid #334155;
+}
+
+.welcome h2{
+color:#38bdf8;
+margin-bottom:10px;
+}
+
+.welcome p{
+color:#cbd5e1;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;
+}
+
+.card{
+background:#1e293b;
+padding:22px;
+border-radius:15px;
+border:1px solid #334155;
+text-align:center;
+}
+
+.card h3{
+color:#38bdf8;
+margin-bottom:12px;
+}
+
+.card p{
+color:#cbd5e1;
+line-height:1.6;
+}
+
+button{
+width:100%;
+padding:13px;
+margin-top:15px;
+border:none;
+border-radius:8px;
+background:#0ea5e9;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0284c7;
+}
+
+.logout{
+background:#ef4444;
+}
+
+.logout:hover{
+background:#dc2626;
+}
+
+.back{
+display:block;
+text-align:center;
+margin:25px;
+color:#38bdf8;
+text-decoration:none;
+}
+
+footer{
+text-align:center;
+padding:20px;
+color:#94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Baliram Social Panel</h1>
+<p>Admin Dashboard</p>
+</header>
+
+<div class="container">
+
+<div class="welcome">
+<h2>Welcome, Admin 👑</h2>
+<p>Admin Dashboard में आपका स्वागत है।</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>📊 Overview</h3>
+<p>Admin Panel का Overview देखें।</p>
+<button onclick="showInfo('Overview')">
+Open Overview
+</button>
+</div>
+
+<div class="card">
+<h3>🛠️ Services</h3>
+<p>Services Catalog देखें और व्यवस्थित करें।</p>
+<button onclick="location.href='services.html'">
+View Services
+</button>
+</div>
+
+<div class="card">
+<h3>📩 Support</h3>
+<p>Support Center खोलें।</p>
+<button onclick="location.href='support.html'">
+Open Support
+</button>
+</div>
+
+<div class="card">
+<h3>👤 Profile</h3>
+<p>अपनी Profile देखें।</p>
+<button onclick="location.href='profile.html'">
+My Profile
+</button>
+</div>
+
+<div class="card">
+<h3>⚙️ Settings</h3>
+<p>Panel Settings की जानकारी।</p>
+<button onclick="showInfo('Settings')">
+Settings
+</button>
+</div>
+
+<div class="card">
+<h3>🏠 Main Dashboard</h3>
+<p>यूज़र Dashboard पर वापस जाएँ।</p>
+<button onclick="location.href='dashboard.html'">
+Main Dashboard
+</button>
+</div>
+
+<div class="card">
+<h3>🚪 Logout</h3>
+<p>अपने अकाउंट से Logout करें।</p>
+<button class="logout" onclick="logout()">
+Logout
+</button>
+</div>
+
+</div>
+
+<a class="back" href="dashboard.html">
+← Back to Dashboard
+</a>
+
+</div>
+
+<footer>
+© 2026 Baliram Social Panel
+</footer>
+
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import { getAuth, signOut, onAuthStateChanged }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyBRGfvu1PBLRBNqVv2p810PxKb0kuEoQ88",
+authDomain: "baliram-social-penal.firebaseapp.com",
+projectId: "baliram-social-penal",
+storageBucket: "baliram-social-penal.firebasestorage.app",
+messagingSenderId: "80521562235",
+appId: "1:80521562235:web:ff1df1a60dd9fc3144fade"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+onAuthStateChanged(auth, (user) => {
+if(!user){
+window.location.href = "login.html";
+}
+});
+
+window.logout = async function(){
+
+try{
+await signOut(auth);
+window.location.href = "login.html";
+}catch(error){
+alert("Logout Error: " + error.message);
+}
+
+};
+
+window.showInfo = function(section){
+alert(section + " Section");
+};
+
+</script>
+
+</body>
+</html>
