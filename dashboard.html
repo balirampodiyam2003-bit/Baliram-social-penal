@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baliram Social Panel Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    min-height: 100vh;
+}
+
+header {
+    background: #1e3a8a;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h2 {
+    font-size: 20px;
+}
+
+button {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 25px 15px;
+}
+
+.welcome {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.welcome h1 {
+    color: #1e3a8a;
+    margin-bottom: 10px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.card h3 {
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #555;
+    line-height: 1.6;
+}
+
+.footer {
+    text-align: center;
+    color: #777;
+    padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Baliram Social Panel</h2>
+<button id="logoutBtn">Logout</button>
+</header>
+
+<div class="container">
+
+<div class="welcome">
+<h1 id="welcomeText">Welcome!</h1>
+<p>Welcome to your dashboard.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Content Design</h3>
+<p>Social media पोस्ट और ग्राफिक डिज़ाइन सेवाओं की जानकारी।</p>
+</div>
+
+<div class="card">
+<h3>Content Planning</h3>
+<p>अपने सोशल मीडिया कंटेंट की योजना और शेड्यूल तैयार करें।</p>
+</div>
+
+<div class="card">
+<h3>Analytics</h3>
+<p>अपने सोशल मीडिया प्रदर्शन और आँकड़ों का विश्लेषण करें।</p>
+</div>
+
+<div class="card">
+<h3>Support</h3>
+<p>सहायता और जानकारी के लिए Support से संपर्क करें।</p>
+</div>
+
+</div>
+</div>
+
+<div class="footer">
+© 2026 Baliram Social Panel
+</div>
+
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+
+import { getAuth, onAuthStateChanged, signOut } from
+"https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBRGfvu1PBLRBNqVv2p810PxKb0kuEoQ88",
+  authDomain: "baliram-social-penal.firebaseapp.com",
+  projectId: "baliram-social-penal",
+  storageBucket: "baliram-social-penal.firebasestorage.app",
+  messagingSenderId: "80521562235",
+  appId: "1:80521562235:web:ff1df1a60dd9fc3144fade"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+onAuthStateChanged(auth, (user) => {
+
+    if (user) {
+        document.getElementById("welcomeText").textContent =
+        "Welcome, " + (user.displayName || user.email);
+    } else {
+        window.location.href = "login.html";
+    }
+
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+
+    try {
+        await signOut(auth);
+        window.location.href = "login.html";
+    } catch (error) {
+        alert("Logout failed.");
+    }
+
+});
+
+</script>
+
+</body>
+</html>
