@@ -3,241 +3,355 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Baliram Social Panel - Register</title>
+<title>Social Media Services</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{
+  box-sizing:border-box;
 }
-
-body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #0f172a, #1e3a8a);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f5f9;
+  color:#222;
 }
-
-.container {
-    width: 100%;
-    max-width: 420px;
+header{
+  background:#111827;
+  color:white;
+  text-align:center;
+  padding:25px 15px;
 }
-
-.card {
-    background: white;
-    padding: 30px;
-    border-radius: 18px;
-    box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+header h1{
+  margin:0;
+  font-size:24px;
 }
-
-.logo {
-    text-align: center;
-    font-size: 28px;
-    font-weight: bold;
-    color: #2563eb;
-    margin-bottom: 10px;
+header p{
+  margin-top:8px;
+  color:#d1d5db;
 }
-
-.subtitle {
-    text-align: center;
-    color: #666;
-    margin-bottom: 25px;
+.search-box{
+  padding:15px;
+  text-align:center;
 }
-
-input {
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 15px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    font-size: 15px;
-    outline: none;
+.search-box input{
+  width:100%;
+  max-width:600px;
+  padding:14px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  font-size:16px;
 }
-
-input:focus {
-    border-color: #2563eb;
+.container{
+  max-width:1000px;
+  margin:auto;
+  padding:15px;
 }
-
-button {
-    width: 100%;
-    padding: 14px;
-    background: #2563eb;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
+.platform{
+  background:white;
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:18px;
+  box-shadow:0 2px 8px rgba(0,0,0,.06);
 }
-
-button:disabled {
-    opacity: 0.6;
+.platform h2{
+  font-size:20px;
+  margin-top:0;
+  border-bottom:1px solid #eee;
+  padding-bottom:10px;
 }
-
-.login {
-    text-align: center;
-    margin-top: 20px;
-    color: #555;
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:12px;
 }
-
-.login a {
-    color: #2563eb;
-    text-decoration: none;
-    font-weight: bold;
+.service{
+  border:1px solid #e5e7eb;
+  border-radius:10px;
+  padding:15px;
+  text-align:center;
+  background:#fafafa;
 }
-
-.footer {
-    text-align: center;
-    margin-top: 20px;
-    color: #888;
-    font-size: 12px;
+.service h3{
+  font-size:15px;
+  margin:0 0 10px;
 }
-
-#message {
-    text-align: center;
-    margin-top: 15px;
-    font-size: 14px;
-    overflow-wrap: anywhere;
+.service p{
+  font-size:13px;
+  color:#666;
+}
+.notice{
+  text-align:center;
+  background:#e0f2fe;
+  color:#075985;
+  padding:15px;
+  margin:15px;
+  border-radius:10px;
+}
+footer{
+  background:#111827;
+  color:white;
+  text-align:center;
+  padding:20px;
+  margin-top:30px;
+}
+.hidden{
+  display:none;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-<div class="card">
+<header>
+  <h1>🚀 ALL SOCIAL MEDIA SERVICES 🚀</h1>
+  <p>Digital Promotion Services Catalog</p>
+</header>
 
-<div class="logo">Baliram Social Panel</div>
-<div class="subtitle">Create Your Account</div>
-
-<form id="registerForm">
-
-<input type="text" id="fullName"
-placeholder="Full Name" required>
-
-<input type="email" id="email"
-placeholder="Email Address" required>
-
-<input type="tel" id="mobile"
-placeholder="Mobile Number" required>
-
-<input type="password" id="password"
-placeholder="Create Password (6+ characters)"
-minlength="6" required>
-
-<input type="password" id="confirmPassword"
-placeholder="Confirm Password"
-minlength="6" required>
-
-<button type="submit" id="registerBtn">
-Create Account
-</button>
-
-</form>
-
-<div id="message"></div>
-
-<div class="login">
-Already have an account?
-<a href="login.html">Login</a>
+<div class="notice">
+  📌 Minimum Quantity: 10 |
+  📌 Maximum Quantity: 10,000
 </div>
 
-<div class="footer">
-© 2026 Baliram Social Panel
+<div class="search-box">
+  <input type="text" id="search"
+  placeholder="Search Services or Platforms...">
 </div>
 
-</div>
-</div>
+<div class="container" id="catalog"></div>
 
-<script type="module">
+<footer>
+  <p>All Social Media Services</p>
+  <p>Customer Support | Contact Us</p>
+</footer>
 
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+<script>
 
-import { getAuth, createUserWithEmailAndPassword,
-updateProfile } from
-"https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+const platforms = [
+{
+name:"🔴 YOUTUBE",
+services:[
+"Channel Promotion",
+"Video Promotion",
+"Shorts Promotion",
+"Live Promotion",
+"Ads Campaign",
+"Content Promotion"
+]
+},
+{
+name:"🔵 INSTAGRAM",
+services:[
+"Profile Promotion",
+"Reels Promotion",
+"Story Promotion",
+"Post Promotion",
+"Ads Campaign"
+]
+},
+{
+name:"🔵 FACEBOOK",
+services:[
+"Page Promotion",
+"Post Promotion",
+"Reels Promotion",
+"Story Promotion",
+"Ads Campaign"
+]
+},
+{
+name:"🔵 TELEGRAM",
+services:[
+"Channel Promotion",
+"Group Promotion",
+"Post Promotion",
+"Ads Campaign"
+]
+},
+{
+name:"⚫ TIKTOK",
+services:[
+"Video Promotion",
+"Profile Promotion",
+"Ads Campaign"
+]
+},
+{
+name:"🔵 X (TWITTER)",
+services:[
+"Profile Promotion",
+"Post Promotion",
+"Ads Campaign"
+]
+},
+{
+name:"🔵 THREADS",
+services:[
+"Profile Promotion",
+"Post Promotion"
+]
+},
+{
+name:"🔴 PINTEREST",
+services:[
+"Pin Promotion",
+"Profile Promotion",
+"Ads Campaign"
+]
+},
+{
+name:"🔵 LINKEDIN",
+services:[
+"Profile Promotion",
+"Business Promotion",
+"Post Promotion",
+"Ads Campaign"
+]
+},
+{
+name:"🟢 WHATSAPP",
+services:[
+"Channel Promotion",
+"Business Promotion"
+]
+},
+{
+name:"🟠 SNAPCHAT",
+services:[
+"Story Promotion",
+"Profile Promotion",
+"Ads Campaign"
+]
+},
+{
+name:"🔴 REDDIT",
+services:[
+"Post Promotion",
+"Community Promotion"
+]
+},
+{
+name:"🟣 DISCORD",
+services:[
+"Server Promotion"
+]
+},
+{
+name:"🟣 TWITCH",
+services:[
+"Channel Promotion",
+"Live Promotion"
+]
+},
+{
+name:"🟠 KICK",
+services:[
+"Channel Promotion",
+"Live Promotion"
+]
+},
+{
+name:"🔴 RUMBLE",
+services:[
+"Video Promotion",
+"Channel Promotion"
+]
+},
+{
+name:"🔵 VK",
+services:[
+"Profile Promotion",
+"Post Promotion"
+]
+},
+{
+name:"🟠 QUORA",
+services:[
+"Profile Promotion",
+"Content Promotion"
+]
+},
+{
+name:"🟢 SPOTIFY",
+services:[
+"Music Promotion",
+"Playlist Promotion"
+]
+},
+{
+name:"🟠 SOUNDCLOUD",
+services:[
+"Music Promotion",
+"Track Promotion"
+]
+},
+{
+name:"🔴 DAILYMOTION",
+services:[
+"Video Promotion",
+"Channel Promotion"
+]
+},
+{
+name:"🌐 WEBSITE & SEO",
+services:[
+"Website Promotion",
+"SEO Services",
+"Blog Promotion",
+"Traffic Campaign"
+]
+}
+];
 
-// अपनी Firebase Config यहाँ डालें
-    const firebaseConfig = {
-  apiKey: "AIzaSyBRGfvu1PBLRBNqVv2p810PxKb0kuEoQ88",
-  authDomain: "baliram-social-penal.firebaseapp.com",
-  projectId: "baliram-social-penal",
-  storageBucket: "baliram-social-penal.firebasestorage.app",
-  messagingSenderId: "80521562235",
-  appId: "1:80521562235:web:ff1df1a60dd9fc3144fade"
-};
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const catalog = document.getElementById("catalog");
 
-const form = document.getElementById("registerForm");
-const message = document.getElementById("message");
-const button = document.getElementById("registerBtn");
+function renderCatalog(filter=""){
 
-form.addEventListener("submit", async (e) => {
+catalog.innerHTML="";
 
-    e.preventDefault();
+platforms.forEach(platform=>{
 
-    const name = document.getElementById("fullName").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const mobile = document.getElementById("mobile").value.trim();
-    const password = document.getElementById("password").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
+const filteredServices = platform.services.filter(service =>
+service.toLowerCase().includes(filter.toLowerCase()) ||
+platform.name.toLowerCase().includes(filter.toLowerCase())
+);
 
-    if (password !== confirmPassword) {
-        message.style.color = "red";
-        message.textContent = "Passwords do not match!";
-        return;
-    }
+if(filteredServices.length===0) return;
 
-    if (!/^[0-9]{10}$/.test(mobile)) {
-        message.style.color = "red";
-        message.textContent = "Enter a valid 10-digit mobile number.";
-        return;
-    }
+const section=document.createElement("section");
+section.className="platform";
 
-    button.disabled = true;
-    button.textContent = "Creating Account...";
-    message.textContent = "";
+const title=document.createElement("h2");
+title.textContent=platform.name;
+section.appendChild(title);
 
-    try {
+const grid=document.createElement("div");
+grid.className="services";
 
-        const userCredential = await createUserWithEmailAndPassword(
-            auth, email, password
-        );
+filteredServices.forEach(service=>{
 
-        await updateProfile(userCredential.user, {
-            displayName: name
-        });
+const card=document.createElement("div");
+card.className="service";
 
-        message.style.color = "green";
-        message.textContent = "Account created successfully!";
+card.innerHTML=`
+<h3>${service}</h3>
+<p>Digital Promotion Service</p>
+`;
 
-        form.reset();
+grid.appendChild(card);
 
-    } catch (error) {
+});
 
-        message.style.color = "red";
+section.appendChild(grid);
+catalog.appendChild(section);
 
-        if (error.code === "auth/email-already-in-use") {
-            message.textContent = "This email is already registered.";
-        } else if (error.code === "auth/weak-password") {
-            message.textContent = "Password is too weak.";
-        } else if (error.code === "auth/invalid-email") {
-            message.textContent = "Invalid email address.";
-        } else {
-            message.textContent = error.message;
-        }
+});
 
-    } finally {
-        button.disabled = false;
-        button.textContent = "Create Account";
-    }
+}
 
+renderCatalog();
+
+document.getElementById("search").addEventListener("input",function(){
+renderCatalog(this.value);
 });
 
 </script>
