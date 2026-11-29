@@ -3,92 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Baliram Social Panel</title>
+<title>Baliram Social Panel - Register</title>
 
 <style>
 * {
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 }
 
 .container {
-  width: 100%;
-  max-width: 420px;
-  padding: 20px;
+    width: 100%;
+    max-width: 420px;
 }
 
 .card {
-  background: white;
-  padding: 30px 24px;
-  border-radius: 20px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.25);
 }
 
 .logo {
-  text-align: center;
-  font-size: 30px;
-  font-weight: bold;
-  margin-bottom: 8px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #2563eb;
+    margin-bottom: 10px;
 }
 
 .subtitle {
-  text-align: center;
-  color: #64748b;
-  margin-bottom: 25px;
-}
-
-h2 {
-  text-align: center;
-  margin-bottom: 20px;
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
 }
 
 input {
-  width: 100%;
-  padding: 14px;
-  margin-bottom: 14px;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  font-size: 16px;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2563eb;
 }
 
 button {
-  width: 100%;
-  padding: 14px;
-  border: 0;
-  border-radius: 10px;
-  background: #2563eb;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
+    width: 100%;
+    padding: 14px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
 }
 
 .login {
-  text-align: center;
-  margin-top: 20px;
-  color: #64748b;
+    text-align: center;
+    margin-top: 20px;
+    color: #555;
 }
 
 .login a {
-  color: #2563eb;
-  font-weight: bold;
-  text-decoration: none;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
 }
 
-footer {
-  text-align: center;
-  margin-top: 20px;
-  color: #94a3b8;
-  font-size: 13px;
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #888;
+    font-size: 12px;
+}
+
+#message {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
 }
 </style>
 </head>
@@ -96,64 +109,138 @@ footer {
 <body>
 
 <div class="container">
-
 <div class="card">
 
-<div class="logo">
-Baliram Social Panel
-</div>
+<div class="logo">Baliram Social Panel</div>
+<div class="subtitle">Create Your Account</div>
 
-<div class="subtitle">
-Create your customer account
-</div>
+<form id="registerForm">
 
-<h2>Register</h2>
+<input type="text" id="fullName"
+placeholder="Full Name" required>
 
-<form>
+<input type="email" id="email"
+placeholder="Email Address" required>
 
-<input
-type="text"
-placeholder="Full Name"
-required>
+<input type="tel" id="mobile"
+placeholder="Mobile Number" required>
 
-<input
-type="email"
-placeholder="Email Address"
-required>
+<input type="password" id="password"
+placeholder="Create Password (6+ characters)"
+minlength="6" required>
 
-<input
-type="tel"
-placeholder="Mobile Number"
-required>
-
-<input
-type="password"
-placeholder="Create Password"
-required>
-
-<input
-type="password"
+<input type="password" id="confirmPassword"
 placeholder="Confirm Password"
-required>
+minlength="6" required>
 
-<button type="submit">
+<button type="submit" id="registerBtn">
 Create Account
 </button>
 
 </form>
 
+<div id="message"></div>
+
 <div class="login">
 Already have an account?
-<a href="index.html">Login</a>
+<a href="login.html">Login</a>
 </div>
 
-</div>
-
-<footer>
+<div class="footer">
 © 2026 Baliram Social Panel
-</footer>
+</div>
 
 </div>
+</div>
+
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+
+import { getAuth, createUserWithEmailAndPassword,
+updateProfile } from
+"https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+// अपनी Firebase Config यहाँ डालें
+    const firebaseConfig = {
+  apiKey: "AIzaSyBRGfvu1PBLRBNqVv2p810PxKb0kuEoQ88",
+  authDomain: "baliram-social-penal.firebaseapp.com",
+  projectId: "baliram-social-penal",
+  storageBucket: "baliram-social-penal.firebasestorage.app",
+  messagingSenderId: "80521562235",
+  appId: "1:80521562235:web:ff1df1a60dd9fc3144fade"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const form = document.getElementById("registerForm");
+const message = document.getElementById("message");
+const button = document.getElementById("registerBtn");
+
+form.addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const name = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const mobile = document.getElementById("mobile").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (password !== confirmPassword) {
+        message.style.color = "red";
+        message.textContent = "Passwords do not match!";
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        message.style.color = "red";
+        message.textContent = "Enter a valid 10-digit mobile number.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Creating Account...";
+    message.textContent = "";
+
+    try {
+
+        const userCredential = await createUserWithEmailAndPassword(
+            auth, email, password
+        );
+
+        await updateProfile(userCredential.user, {
+            displayName: name
+        });
+
+        message.style.color = "green";
+        message.textContent = "Account created successfully!";
+
+        form.reset();
+
+    } catch (error) {
+
+        message.style.color = "red";
+
+        if (error.code === "auth/email-already-in-use") {
+            message.textContent = "This email is already registered.";
+        } else if (error.code === "auth/weak-password") {
+            message.textContent = "Password is too weak.";
+        } else if (error.code === "auth/invalid-email") {
+            message.textContent = "Invalid email address.";
+        } else {
+            message.textContent = error.message;
+        }
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Create Account";
+    }
+
+});
+
+</script>
 
 </body>
 </html>
